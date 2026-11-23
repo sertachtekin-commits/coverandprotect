@@ -1226,6 +1226,20 @@
 </section>
 <!-- END TRUSTSTONE B2C -->
 
+<!-- SV vs VISITOR CLARIFIER -->
+<section style="padding:28px 20px 4px;">
+  <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+    <div style="padding:18px 20px;background:rgba(201,151,58,0.07);border:1px solid rgba(201,151,58,0.25);border-radius:12px;">
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:6px;">Applying for a Super Visa?</div>
+      <p style="font-size:0.85rem;line-height:1.6;color:var(--text-muted);margin:0;">For parents &amp; grandparents applying under the Super Visa program. Immigration requires <strong style="color:#fff;">$100,000 of coverage for at least 1 full year</strong> from a Canadian insurer.</p>
+    </div>
+    <div style="padding:18px 20px;background:rgba(20,168,167,0.07);border:1px solid rgba(20,168,167,0.25);border-radius:12px;">
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:6px;">Just visiting Canada?</div>
+      <p style="font-size:0.85rem;line-height:1.6;color:var(--text-muted);margin:0;">For any other visit — days, weeks or a few months, no visa application. Visitor insurance is priced per day, and you choose the coverage amount. <a href="/visitor-insurance-canada.html" style="color:#14a8a7;">See visitor insurance &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
 <!-- QUOTE FORM -->
 <section class="quote-section" id="quote">
   <div class="quote-wrap">
@@ -1293,8 +1307,8 @@
         <label for="coverage">Coverage Type</label>
         <select id="coverage" name="coverage">
           <option value="">— Select plan type —</option>
-          <option>Super Visa Insurance (Parents / Grandparents)</option>
-          <option>Visitors to Canada</option>
+          <option>Super Visa insurance — for a Super Visa application (1 full year, $100,000 minimum)</option>
+          <option>Visitor to Canada insurance — short visit (days or a few months)</option>
           <option>Emergency Medical (Going Abroad)</option>
           <option>Trip Cancellation & Interruption</option>
           <option>Annual Multi-Trip Plan</option>
@@ -1302,6 +1316,7 @@
           <option>All-Inclusive Travel Package</option>
           <option>Not Sure — Need Advice</option>
         </select>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;line-height:1.5;">Not sure? If they are applying for the parent/grandparent Super Visa, choose Super Visa. Just visiting for a short stay &rarr; Visitor to Canada.</p>
       </div>
 
       <div class="form-row">
@@ -1310,8 +1325,15 @@
           <input type="text" id="ages" placeholder="e.g. 65, 68" name="ages">
         </div>
         <div class="fg">
-          <label for="duration">Trip Duration</label>
-          <input type="text" id="duration" placeholder="e.g. 1 year / 30 days" name="duration">
+          <label for="duration">Length of Stay / Trip Length</label>
+          <select id="duration" name="duration">
+            <option value="">— Select —</option>
+            <option>Under 1 month</option>
+            <option>1 to 6 months</option>
+            <option>6 to 12 months</option>
+            <option>1 year (Super Visa)</option>
+            <option>More than 1 year</option>
+          </select>
         </div>
       </div>
 

@@ -357,17 +357,18 @@ cp-aq-basis{font-size:.82rem;opacity:.75;margin-bottom:6px}
           <label for="coverage">What are you buying?</label>
           <select id="coverage" name="coverage">
             <option value="">— Select —</option>
-            <option>Super Visa insurance</option>
-            <option>Visitor to Canada insurance</option>
+            <option>Super Visa insurance — for a Super Visa application (1 full year, $100,000 minimum)</option>
+            <option>Visitor to Canada insurance — short visit (days or a few months)</option>
             <option>Travel insurance for a trip outside Canada</option>
             <option>Snowbird / long-stay coverage</option>
             <option>Annual multi-trip plan</option>
             <option>Not sure — need advice</option>
           </select>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;line-height:1.5;">Not sure? If they are applying for the parent/grandparent Super Visa, choose Super Visa. Just visiting for a short stay &rarr; Visitor to Canada.</p>
         </div>
         <div class="form-row">
           <div class="fg"><label for="ages">Traveller Age(s)</label><input type="text" id="ages" name="ages" placeholder="e.g. 68, 71"></div>
-          <div class="fg"><label for="duration">Days of Coverage</label><input type="text" id="duration" name="duration" placeholder="e.g. 365"></div>
+          <div class="fg"><label for="duration">Length of Coverage</label><select id="duration" name="duration"><option value="">— Select —</option><option>Under 1 month</option><option>1 to 6 months</option><option>6 to 12 months</option><option>1 year (Super Visa)</option><option>More than 1 year</option></select></div>
         </div>
         <div class="fg"><label for="notes">Medical notes (optional)</label><textarea id="notes" name="notes" placeholder="Any conditions, recent medication changes or pending tests we should factor in"></textarea></div>
         <button class="submit-btn" type="submit">Tell me which plan fits →</button>
