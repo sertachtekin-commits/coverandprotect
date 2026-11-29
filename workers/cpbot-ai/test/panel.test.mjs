@@ -100,8 +100,22 @@ console.log("\n--- no page claims a number of insurers ---");
      the others are.
      Every count is now gone, replaced by wording that stays true whoever joins
      or leaves the panel. No page may quote one again. */
-  const COUNT = /\b(\d+\+|more than ten|ten|eleven|twelve|thirteen|[1-9]\d)\s+(major\s+)?(top\s+)?(Canadian\s+)?insurers\b/i;
-  const offenders = files.filter(f => COUNT.test(read(f)));
+  const COUNT = /\b(\d+\+|more than \w+|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|[1-9]\d?)\s+(of\s+)?(the\s+)?(major|top|leading|best|biggest)?\s*(Canadian\s+)?insurers\b/i;
+
+  /* The count has to be read the way a visitor and a crawler read it, not as
+     raw bytes. "10+ Top Insurers" sat in the homepage hero for months and this
+     test passed, because the markup put a </span> between the number and the
+     noun and the regex wanted them adjacent. Strip tags to a single space
+     before matching, so a count split across elements still counts. */
+  const text = (f) => read(f).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+  /* A count that is advice to the reader, not a claim about this practice's
+     panel, is allowed -- named here so it stays a visible decision. */
+  const ALLOWED_COUNTS = {
+    'blog-supervisa-cost.html':
+      'tells the reader to compare 3-4 insurers themselves; not a panel claim',
+  };
+  const offenders = files.filter(f => !ALLOWED_COUNTS[f] &&
+                                      (COUNT.test(read(f)) || COUNT.test(text(f))));
   ok(offenders.length === 0,
      `${files.length} pages checked, none quoting an insurer count` +
      (offenders.length ? ` — still claiming one: ${offenders.join(', ')}` : ''));
